@@ -1,0 +1,34 @@
+# Hält das Supabase-Gratisprojekt «rosenberg» wach.
+# Supabase pausiert Gratisprojekte nach einer Woche mit zu wenig Datenbankaktivität;
+# dann funktioniert «Zugang sichern» auf rosenberg.social nicht mehr.
+# Die Funktion public.ping() schreibt den Zeitpunkt in public.heartbeat
+# (in Supabase unter Table Editor → heartbeat sichtbar).
+name: Supabase wach halten
+
+on:
+  schedule:
+    - cron: "23 5 */3 * *" # alle drei Tage, 05.23 UTC
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Datenbank anfragen
+        run: |
+          curl -fsS --retry 3 --retry-delay 20 -X POST \
+            "https://dbcwipktomusyebusufs.supabase.co/rest/v1/rpc/ping" \
+            -H "apikey: sb_publishable_kn6SHDLWrh_FWTv6aDM9LA_TYlz11Ts" \
+            -H "Content-Type: application/json" \
+            -d '{}'
+      # GitHub stoppt Zeitpläne in öffentlichen Repos nach 60 Tagen ohne Aktivität.
+      # Das erneute Aktivieren setzt diese Frist zurück.
+      - name: Zeitplan aktiv halten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow enable supabase-ping.yml
