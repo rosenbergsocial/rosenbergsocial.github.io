@@ -3,62 +3,221 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rosenberg – Neue Leute an der HSG kennenlernen</title>
-  <meta name="description" content="Rosenberg bringt Studierende der Universität St. Gallen zusammen: ein Match pro Woche, Dinners zu sechst und Gruppen nach gemeinsamen Interessen.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a1d27'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23f4e3e6'%3ER%3C/text%3E%3C/svg%3E">
+  <title>Rosenberg – Dating und Networking an der HSG</title>
+  <meta name="description" content="Rosenberg bringt Studierende der Universität St. Gallen zusammen: Dating mit Match der Woche und Dinner zu sechst, Networking über Studiengänge und Branchen hinweg. Jetzt auf die Warteliste.">
+  <meta name="theme-color" content="#0a0817">
+  <link rel="canonical" href="https://rosenberg.social/">
+  <link rel="alternate" hreflang="de" href="https://rosenberg.social/">
+  <link rel="alternate" hreflang="en" href="https://rosenberg.social/en/">
+  <link rel="alternate" hreflang="x-default" href="https://rosenberg.social/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rosenberg">
+  <meta property="og:title" content="Rosenberg – Dating und Networking an der HSG">
+  <meta property="og:description" content="Rosenberg bringt Studierende der Universität St. Gallen zusammen: Dating mit Match der Woche und Dinner zu sechst, Networking über Studiengänge und Branchen hinweg. Jetzt auf die Warteliste.">
+  <meta property="og:url" content="https://rosenberg.social/">
+  <meta property="og:image" content="https://rosenberg.social/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="de_CH">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.setAttribute("data-mode",location.hash==="#networking"?"networking":"dating")</script>
+  <script>try{var s=localStorage.getItem("rb-lang"),l=(navigator.languages||[navigator.language||""]).join(",").toLowerCase();if(s==="en"||(!s&&l&&!/(^|,)de/.test(l))){location.replace("en/index.html"+location.search+location.hash)}}catch(e){}</script>
 </head>
-<body>
-
-<header>
+<body class="home">
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="index.html">Rosenberg<span>.</span></a>
-    <nav>
-      <a href="#formate">So funktioniert's</a>
-      <a href="#kontakt">Kontakt</a>
+    <a class="brand" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path class="logo-stitch" d="M4 16 Q17 -1 30 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 3.2"/><circle cx="4" cy="16" r="3.6" fill="currentColor"/><circle cx="30" cy="16" r="3.6" fill="currentColor"/></svg><span>Rosenberg</span></a>
+    <nav class="site-nav" aria-label="Hauptnavigation">
+      <a href="#ablauf">So funktioniert's</a>
+      <a href="#fragen">Fragen</a>
+    </nav>
+    <nav class="lang" aria-label="Sprache">
+      <a href="index.html" hreflang="de" lang="de" data-set-lang="de" aria-current="true">DE</a>
+      <a href="en/index.html" hreflang="en" lang="en" data-set-lang="en">EN</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="hero">
+<main id="inhalt">
+  <section class="hero" id="warteliste">
+    <canvas id="field" aria-hidden="true"></canvas>
     <div class="wrap">
-      <p class="eyebrow">Für Studierende der HSG</p>
-      <h1>Neue Leute kennenlernen, ohne endlos zu swipen.</h1>
-      <p class="lead">Rosenberg bringt Studierende der Universität St. Gallen zusammen: mit einem Match pro Woche, Dinners zu sechst und Gruppen nach gemeinsamen Interessen. Grundlage ist ein kurzer Fragebogen, nicht ein Foto.</p>
-      <p class="status">Die App erscheint im Frühjahr 2027 im App Store.</p>
+      <div class="hero-copy">
+        <div class="mode-switch" role="radiogroup" aria-label="Modus">
+          <span class="thumb" aria-hidden="true"></span>
+          <label><input type="radio" name="mode" value="dating" checked><span>Dating</span></label>
+          <label><input type="radio" name="mode" value="networking"><span>Networking</span></label>
+        </div>
+        <h1 id="hero-title" data-dating="Dating an der HSG, ohne endloses Swipen." data-networking="Networking an der HSG, über Studiengänge hinweg.">Dating an der HSG, ohne endloses Swipen.</h1>
+        <p class="lead" id="hero-lead" data-dating="Für Singles: ein Match pro Woche oder ein Dinner zu sechst, bei dem sich erst am Ende des Abends zeigt, wer zu wem passt. Grundlage ist ein kurzer Fragebogen, nicht ein Foto." data-networking="Einblicke von Studierenden, die schon dort waren, wo du hinwillst, und Leute für dein Hobby. Grundlage ist derselbe kurze Fragebogen.">Für Singles: ein Match pro Woche oder ein Dinner zu sechst, bei dem sich erst am Ende des Abends zeigt, wer zu wem passt. Grundlage ist ein kurzer Fragebogen, nicht ein Foto.</p>
+
+        <form class="waitlist" id="waitlist-form" novalidate>
+          <label class="field-label" for="email">Deine HSG-Mailadresse</label>
+          <div class="field-row">
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="vorname.nachname@student.unisg.ch" required aria-describedby="waitlist-message">
+            <button class="button" type="submit">Auf die Warteliste</button>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Rosenberg darf mir zum Start der App schreiben. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span></label>
+          <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <p class="form-message" id="waitlist-message" role="status" aria-live="polite"></p>
+        </form>
+        <script type="application/json" id="waitlist-text">{"sending": "Wird eingetragen …", "doneTitle": "Du bist auf der Warteliste.", "doneText": "Zum Start der App schreiben wir dir an {email}.", "errDomain": "Nimm deine HSG-Adresse, die auf @student.unisg.ch endet.", "errConsent": "Bestätige, dass wir dir zum Start schreiben dürfen.", "errDuplicate": "Diese Adresse ist schon auf der Warteliste.", "errNetwork": "Das hat nicht geklappt. Versuch es nochmals oder schreib an hallo@rosenberg.social.", "errClosed": "Die Warteliste öffnet in den nächsten Tagen. Bis dahin erreichst du uns unter hallo@rosenberg.social."}</script>
+        <p class="launch-note">Die App erscheint im Frühjahr 2027 im App Store.</p>
+      </div>
     </div>
   </section>
 
-  <section id="formate">
-    <div class="wrap formats">
-      <article class="format">
-        <div class="num">01</div>
-        <h2>Der Drop</h2>
-        <p>Jeden Sonntagabend ein Match, ausgewählt anhand eurer Antworten. Ihr habt 24 Stunden Zeit, Ja oder Nein zu sagen. Nur wenn beide Ja sagen, geht der Chat auf.</p>
-      </article>
-      <article class="format">
-        <div class="num">02</div>
-        <h2>Das Dinner</h2>
-        <p>Sechs Leute an einem Tisch, Gesprächsthemen aus euren Antworten. Euer Match sitzt mit am Tisch. Wer es ist, erfahrt ihr am Ende des Abends privat auf dem Handy.</p>
-      </article>
-      <article class="format">
-        <div class="num">03</div>
-        <h2>Gruppen</h2>
-        <p>Ganz ohne Dating: Gruppen mit ähnlichen Interessen, für alle, die einfach neue Leute an der HSG kennenlernen wollen.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="principles">
+  <section class="section" id="ablauf">
     <div class="wrap">
-      <h2>Was Rosenberg anders macht</h2>
-      <ul>
-        <li><strong>Nur mit HSG-Adresse</strong><span>Anmelden kann sich nur, wer eine Mailadresse der Universität St. Gallen hat.</span></li>
-        <li><strong>Ausschlussliste</strong><span>Mitbewohner, Freundinnen oder Ex-Partner schliesst ihr aus. Sie werden euch nie vorgeschlagen.</span></li>
-        <li><strong>Keine Profilsuche</strong><span>Niemand kann durch Profile stöbern. Ihr seht nur euer Match.</span></li>
-        <li><strong>Absagen sieht niemand</strong><span>Ein Nein bleibt privat. Kontaktdaten gibt es nur bei einem Ja von beiden Seiten.</span></li>
+      <h2 class="section-title">So funktioniert's</h2>
+      <ol class="steps">
+      <li><div class="step-num" aria-hidden="true">1</div><h3>Fragebogen ausfüllen</h3><p>Alle starten mit demselben Fragebogen: Studium, Interessen, Hobbys, Ziele und ob du Single bist. Er ist Pflicht und die Grundlage für jeden Vorschlag.</p></li>
+      <li><div class="step-num" aria-hidden="true">2</div><h3>Modus wählen</h3><p>Singles schalten zwischen Dating und Networking um, so einfach wie bei der Sprache. Wer vergeben ist, nutzt Networking. Die App zeigt dir immer, in welchem Modus du bist.</p></li>
+      <li><div class="step-num" aria-hidden="true">3</div><h3>Event auswählen</h3><p>Jeder Modus hat eigene Events. Du wählst, worauf du Lust hast.</p></li>
+      </ol>
+    <div class="m-dating">
+      <div class="events-head">
+        <h2 class="section-title" id="events-dating">Events im Dating-Modus</h2>
+        <button class="link-button" type="button" data-switch-mode="networking">Networking ansehen</button>
+      </div>
+      <ul class="cards" aria-labelledby="events-dating">
+        <li class="card">
+          <h3>Match der Woche</h3>
+          <p class="who">Zu zweit, einmal pro Woche</p>
+          <p class="text">Jede Woche zeigt dir Rosenberg eine Person, die zu deinem Profil passt. Sagen beide Ja, geht der Chat auf.</p>
+          <div class="demo">
+          <svg class="week-art" viewBox="0 0 420 170" aria-hidden="true">
+            <defs><mask id="week-mask" maskUnits="userSpaceOnUse"><path class="thread-mask" d="M102 92 Q210 4 318 92" pathLength="1" fill="none" stroke="#fff" stroke-width="10"/></mask></defs>
+            <path class="thread" d="M102 92 Q210 4 318 92" mask="url(#week-mask)"/>
+            <circle class="seat" cx="70" cy="100" r="32"/><circle class="seat" cx="350" cy="100" r="32"/>
+            <text class="yes yes-a" x="70" y="158" text-anchor="middle">Ja</text>
+            <text class="yes yes-b" x="350" y="158" text-anchor="middle">Ja</text>
+            <text class="chat" x="210" y="106" text-anchor="middle">Chat offen</text>
+          </svg>
+          </div>
+        </li>
+        <li class="card">
+          <h3>Dinner zu sechst</h3>
+          <p class="who">Sechs Leute, ein Abend</p>
+          <p class="text">Ihr trefft euch zu sechst auf einen Drink oder ein Dinner. Am Tisch sitzt auch dein Match, ausgewählt vom Algorithmus. Wer es ist, erfährst du erst am Ende des Abends. Die App schlägt Gesprächsthemen vor, die ihr gemeinsam habt: etwa dass ihr beide schon lange an der HSG Tennis spielen wolltet und euch zusammen für einen Kurs anmelden könnt.</p>
+          <div class="demo">
+          <div class="dinner" data-dinner data-before="Sechs Leute, ein Tisch. Wer dein Match ist, siehst du erst am Ende des Abends." data-after="Dein Match sass dir gegenüber. Ihr wollt beide Tennis spielen: Die App schlägt vor, euch zusammen für einen Kurs anzumelden." data-again="Nochmals" data-button="Abend beenden">
+            <svg class="table-art" viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="table" cx="110" cy="110" r="50"/>
+              <line class="match-thread" x1="110" y1="52" x2="110" y2="168"/>
+              <g class="seat is-you" data-seat="0"><circle cx="110.0" cy="26.0" r="26"/><text x="110.0" y="30.0">Du</text></g><g class="seat" data-seat="1"><circle cx="182.7" cy="68.0" r="26"/><text x="182.7" y="72.0">Jazz</text></g><g class="seat" data-seat="2"><circle cx="182.7" cy="152.0" r="26"/><text x="182.7" y="156.0">Startups</text></g><g class="seat" data-seat="3"><circle cx="110.0" cy="194.0" r="26"/><text x="110.0" y="198.0">Tennis</text></g><g class="seat" data-seat="4"><circle cx="37.3" cy="152.0" r="26"/><text x="37.3" y="156.0">Kochen</text></g><g class="seat" data-seat="5"><circle cx="37.3" cy="68.0" r="26"/><text x="37.3" y="72.0">Ski</text></g>
+            </svg>
+            <div class="dinner-side">
+              <p aria-live="polite">Sechs Leute, ein Tisch. Wer dein Match ist, siehst du erst am Ende des Abends.</p>
+              <button class="small-button" type="button">Abend beenden</button>
+              <p class="demo-note">Beispiel</p>
+            </div>
+          </div>
+          </div>
+        </li>
       </ul>
+    </div>
+    <div class="m-networking">
+      <div class="events-head">
+        <h2 class="section-title" id="events-networking">Events im Networking-Modus</h2>
+        <button class="link-button" type="button" data-switch-mode="dating">Dating ansehen</button>
+      </div>
+      <ul class="cards" aria-labelledby="events-networking">
+        <li class="card">
+          <h3>Einblick</h3>
+          <p class="who">Über Studiengänge und Branchen hinweg</p>
+          <p class="text">Du studierst Law und willst wissen, wie Consulting wirklich ist? Rosenberg bringt dich mit jemandem zusammen, der dort im Sommer ein Praktikum gemacht hat.</p>
+          <div class="demo">
+          <div class="picker" data-picker data-result="Rosenberg verbindet dich mit jemandem, der im Sommer ein Praktikum in {x} gemacht hat.">
+            <p class="picker-label">Du studierst Law. Wo willst du reinschauen?</p>
+            <div class="chips"><button class="chip" type="button" aria-pressed="true" data-value="Consulting">Consulting</button><button class="chip" type="button" aria-pressed="false" data-value="Banking">Banking</button><button class="chip" type="button" aria-pressed="false" data-value="Startups">Startups</button><button class="chip" type="button" aria-pressed="false" data-value="Tech">Tech</button></div>
+            <svg class="bridge-art" viewBox="0 0 420 150" aria-hidden="true">
+              <line class="soft" x1="70" y1="75" x2="34" y2="34"/><line class="soft" x1="70" y1="75" x2="30" y2="118"/>
+              <line class="soft" x1="350" y1="75" x2="390" y2="34"/><line class="soft" x1="350" y1="75" x2="388" y2="120"/>
+              <path class="bridge" d="M92 72 Q210 8 328 72"/>
+              <circle class="node" cx="34" cy="34" r="9"/><circle class="node" cx="30" cy="118" r="9"/>
+              <circle class="node" cx="390" cy="34" r="9"/><circle class="node" cx="388" cy="120" r="9"/>
+              <circle class="node is-you" cx="70" cy="75" r="20"/><circle class="node is-target" cx="350" cy="75" r="20"/>
+              <text class="strong" x="70" y="122" text-anchor="middle">Du · Law</text>
+              <text class="strong" x="350" y="122" text-anchor="middle" data-slot>Consulting</text>
+            </svg>
+            <p class="picker-result" aria-live="polite">Rosenberg verbindet dich mit jemandem, der im Sommer ein Praktikum in Consulting gemacht hat.</p>
+            <p class="demo-note">Beispiel</p>
+          </div>
+          </div>
+        </li>
+        <li class="card">
+          <h3>Gemeinsames Hobby</h3>
+          <p class="who">Gleiche Interessen, neue Leute</p>
+          <p class="text">Du suchst jemanden für eine entspannte Golfrunde? Rosenberg findet Leute an der HSG, die dasselbe Hobby haben.</p>
+          <div class="demo">
+          <div class="picker" data-picker data-result="Rosenberg schlägt dir Leute an der HSG vor, die ebenfalls {x} angegeben haben.">
+            <p class="picker-label">Welches Hobby suchst du?</p>
+            <div class="chips"><button class="chip" type="button" aria-pressed="true" data-value="Golf">Golf</button><button class="chip" type="button" aria-pressed="false" data-value="Tennis">Tennis</button><button class="chip" type="button" aria-pressed="false" data-value="Segeln">Segeln</button><button class="chip" type="button" aria-pressed="false" data-value="Ski">Ski</button></div>
+            <svg class="bridge-art" viewBox="0 0 420 150" aria-hidden="true">
+              <path class="bridge" d="M188 70 Q130 30 92 38"/><path class="bridge" d="M232 70 Q300 30 332 40"/><path class="bridge" d="M226 92 Q270 128 312 124"/>
+              <circle class="node is-target" cx="80" cy="38" r="14"/><circle class="node is-target" cx="344" cy="40" r="14"/><circle class="node is-target" cx="324" cy="124" r="14"/>
+              <circle class="node" cx="140" cy="124" r="9"/><circle class="node" cx="40" cy="104" r="9"/>
+              <circle class="node is-you" cx="210" cy="80" r="22"/>
+              <text class="strong" x="210" y="128" text-anchor="middle">Du</text>
+              <text x="210" y="24" text-anchor="middle" data-slot>Golf</text>
+            </svg>
+            <p class="picker-result" aria-live="polite">Rosenberg schlägt dir Leute an der HSG vor, die ebenfalls Golf angegeben haben.</p>
+            <p class="demo-note">Beispiel</p>
+          </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Was Rosenberg anders macht</h2>
+      <ul class="principles">
+      <li><h3>Nur mit HSG-Adresse</h3><p>Anmelden kann sich nur, wer eine Mailadresse der Universität St. Gallen hat.</p></li>
+      <li><h3>Ausschlussliste</h3><p>Mitbewohner, Freundinnen oder Ex-Partner schliesst du aus. Sie werden dir nie vorgeschlagen.</p></li>
+      <li><h3>Keine Profilsuche</h3><p>Niemand kann durch Profile stöbern. Du siehst nur, wen Rosenberg dir vorschlägt.</p></li>
+      <li><h3>Absagen sieht niemand</h3><p>Ein Nein bleibt privat. Kontaktdaten gibt es nur, wenn beide Ja sagen.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="fragen">
+    <div class="wrap">
+      <h2 class="section-title">Häufige Fragen</h2>
+      <div class="faq">
+      <details>
+        <summary>Wer kann mitmachen?</summary>
+        <p>Alle Studierenden der Universität St. Gallen mit einer Mailadresse, die auf @student.unisg.ch endet.</p>
+      </details>
+      <details>
+        <summary>Kann ich zwischen Dating und Networking wechseln?</summary>
+        <p>Ja, als Single jederzeit. Der Fragebogen gilt für beide Modi.</p>
+      </details>
+      <details>
+        <summary>Muss ich Single sein?</summary>
+        <p>Für Dating ja. Wer im Fragebogen angibt, nicht Single zu sein, nutzt Rosenberg im Networking-Modus.</p>
+      </details>
+      <details>
+        <summary>Wann geht es los?</summary>
+        <p>Die App erscheint im Frühjahr 2027 im App Store. Wer auf der Warteliste steht, bekommt zum Start eine Mail.</p>
+      </details>
+      <details>
+        <summary>Ist Rosenberg ein Angebot der HSG?</summary>
+        <p>Nein. Rosenberg ist ein unabhängiger Verein, gegründet von Studierenden, und gehört nicht zur Universität St. Gallen.</p>
+      </details>
+      <details>
+        <summary>Was passiert mit meiner Mailadresse?</summary>
+        <p>Wir nutzen sie nur, um dir zum Start der App zu schreiben. Du kannst sie jederzeit löschen lassen; eine Mail an <a href="mailto:hallo@rosenberg.social">hallo@rosenberg.social</a> genügt.</p>
+      </details>
+      </div>
     </div>
   </section>
 
@@ -70,12 +229,13 @@
   </section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap">
     <span>© 2026 Rosenberg Social, Verein mit Sitz in St. Gallen</span>
-    <span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
   </div>
 </footer>
-
+<script src="app.js" defer></script>
+<script src="field.js" defer></script>
 </body>
 </html>
