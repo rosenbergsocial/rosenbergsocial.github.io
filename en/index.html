@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rosenberg – Dating and networking at HSG</title>
-  <meta name="description" content="Rosenberg brings students of the University of St. Gallen together: dating with a match of the week and dinners for six, networking across programmes and industries. Join the waitlist.">
+  <title>Rosenberg – Your match at HSG, calculated</title>
+  <meta name="description" content="Rosenberg calculates who at HSG is right for you: your match of the week and a dinner for six in Dating, the people who move you forward in Networking. Access with an HSG address only.">
   <meta name="theme-color" content="#0a0817">
   <link rel="canonical" href="https://rosenberg.social/en/">
   <link rel="alternate" hreflang="de" href="https://rosenberg.social/">
@@ -12,8 +12,8 @@
   <link rel="alternate" hreflang="x-default" href="https://rosenberg.social/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Rosenberg">
-  <meta property="og:title" content="Rosenberg – Dating and networking at HSG">
-  <meta property="og:description" content="Rosenberg brings students of the University of St. Gallen together: dating with a match of the week and dinners for six, networking across programmes and industries. Join the waitlist.">
+  <meta property="og:title" content="Rosenberg – Your match at HSG, calculated">
+  <meta property="og:description" content="Rosenberg calculates who at HSG is right for you: your match of the week and a dinner for six in Dating, the people who move you forward in Networking. Access with an HSG address only.">
   <meta property="og:url" content="https://rosenberg.social/en/">
   <meta property="og:image" content="https://rosenberg.social/og-image-en.jpg">
   <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><svg viewBox="0 0 34 22" aria-hidden="true"><path class="logo-stitch" d="M4 16 Q17 -1 30 16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 3.2"/><circle cx="4" cy="16" r="3.6" fill="currentColor"/><circle cx="30" cy="16" r="3.6" fill="currentColor"/></svg><span>Rosenberg</span></a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#ablauf">How it works</a>
+      <a href="#algorithmus">Algorithm</a>
       <a href="#fragen">Questions</a>
     </nav>
     <nav class="lang" aria-label="Language">
@@ -52,43 +52,75 @@
           <label><input type="radio" name="mode" value="dating" checked><span>Dating</span></label>
           <label><input type="radio" name="mode" value="networking"><span>Networking</span></label>
         </div>
-        <h1 id="hero-title" data-dating="Dating at HSG, without endless swiping." data-networking="Networking at HSG, across programmes.">Dating at HSG, without endless swiping.</h1>
-        <p class="lead" id="hero-lead" data-dating="For singles: one match a week, or a dinner for six where you only find out at the end of the evening who matches whom. It starts with a short questionnaire, not a photo." data-networking="Insights from students who have already been where you want to go, and people to share your hobby with. It starts with the same short questionnaire.">For singles: one match a week, or a dinner for six where you only find out at the end of the evening who matches whom. It starts with a short questionnaire, not a photo.</p>
+        <h1 id="hero-title" data-dating="Your match. Calculated, not swiped." data-networking="Your network. Calculated, not random.">Your match. Calculated, not swiped.</h1>
+        <p class="lead" id="hero-lead" data-dating="Rosenberg compares values, humour, lifestyle and what you&#x27;re looking for. From that, the algorithm calculates the person at HSG who truly fits you." data-networking="Rosenberg matches studies, experience, goals and interests, and connects you with the people at HSG who move you forward.">Rosenberg compares values, humour, lifestyle and what you're looking for. From that, the algorithm calculates the person at HSG who truly fits you.</p>
 
         <form class="waitlist" id="waitlist-form" novalidate>
           <label class="field-label" for="email">Your HSG email address</label>
           <div class="field-row">
             <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="firstname.lastname@student.unisg.ch" required aria-describedby="waitlist-message">
-            <button class="button" type="submit">Join the waitlist</button>
+            <button class="button" type="submit">Get access</button>
           </div>
-          <label class="consent"><input type="checkbox" name="consent" required><span>Rosenberg may email me when the app launches. Details in the <a href="datenschutz.html">privacy policy</a>.</span></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Rosenberg may email me as soon as my access is ready. More in the <a href="datenschutz.html">privacy policy</a>.</span></label>
           <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
           <p class="form-message" id="waitlist-message" role="status" aria-live="polite"></p>
         </form>
-        <script type="application/json" id="waitlist-text">{"sending": "Adding you …", "doneTitle": "You're on the waitlist.", "doneText": "We'll email {email} when the app launches.", "errDomain": "Use your HSG address ending in @student.unisg.ch.", "errConsent": "Confirm that we may email you at launch.", "errDuplicate": "This address is already on the waitlist.", "errNetwork": "That didn't work. Try again or write to hallo@rosenberg.social.", "errClosed": "The waitlist opens in the next few days. Until then, reach us at hallo@rosenberg.social."}</script>
-        <p class="launch-note">The app launches on the App Store in spring 2027.</p>
+        <script type="application/json" id="waitlist-text">{"sending": "Securing your spot …", "doneTitle": "You're in.", "doneText": "We'll email {email} as soon as your access is ready.", "errDomain": "Access is only available with an address ending in @student.unisg.ch.", "errConsent": "Confirm that we may email you.", "errDuplicate": "This address has already secured access.", "errNetwork": "That didn't work. Try again or write to hallo@rosenberg.social.", "errClosed": "That didn't work. Write to us at hallo@rosenberg.social."}</script>
       </div>
     </div>
   </section>
 
-  <section class="section" id="ablauf">
+  <section class="section" id="algorithmus">
     <div class="wrap">
-      <h2 class="section-title">How it works</h2>
-      <ol class="steps">
-      <li><div class="step-num" aria-hidden="true">1</div><h3>Fill in the questionnaire</h3><p>Everyone starts with the same questionnaire: your studies, interests, hobbies, goals and whether you're single. It's required and the basis for every suggestion.</p></li>
-      <li><div class="step-num" aria-hidden="true">2</div><h3>Pick a mode</h3><p>Singles switch between Dating and Networking as easily as switching languages. If you're in a relationship, you use Networking. The app always shows which mode you're in.</p></li>
-      <li><div class="step-num" aria-hidden="true">3</div><h3>Choose an event</h3><p>Each mode has its own events. You choose what you're up for.</p></li>
-      </ol>
+      <div class="algo">
+        <div class="algo-text">
+          <h2 class="section-title">How Rosenberg calculates</h2>
+          <div class="m-dating">
+          <p class="section-intro">Swiping measures how someone looks. Rosenberg measures whether you fit.</p>
+          <ul class="algo-points"><li><h3>Deeper than a profile</h3><p>Values, humour, lifestyle, relationship goals. No photo decides who you meet.</p></li><li><h3>Weighted by you</h3><p>What matters to you counts more. The algorithm doesn't just count overlaps, it weighs them.</p></li><li><h3>Sharper with every date</h3><p>Your feedback after each meeting shapes the next suggestion.</p></li></ul>
+        </div>
+          <div class="m-networking">
+          <p class="section-intro">Good connections don't happen by chance. Rosenberg looks for the one you're missing.</p>
+          <ul class="algo-points"><li><h3>More than a CV</h3><p>Programme, internships, goals, interests: the algorithm knows what you bring and what you're after.</p></li><li><h3>Complement, not mirror</h3><p>It doesn't look for people like you, but for people already where you want to go.</p></li><li><h3>Sharper with every conversation</h3><p>Your feedback after each meeting sharpens the next suggestions.</p></li></ul>
+        </div>
+        </div>
+        <figure class="algo-visual m-dating">
+        <svg class="radar" viewBox="-40 0 500 420" role="img" aria-label="Fit 92%">
+          <polygon class="ring" points="210.0,175.5 239.9,192.8 239.9,227.2 210.0,244.5 180.1,227.2 180.1,192.8"/><polygon class="ring" points="210.0,141.0 269.8,175.5 269.8,244.5 210.0,279.0 150.2,244.5 150.2,175.5"/><polygon class="ring" points="210.0,106.5 299.6,158.2 299.6,261.8 210.0,313.5 120.4,261.8 120.4,158.2"/><polygon class="ring" points="210.0,72.0 329.5,141.0 329.5,279.0 210.0,348.0 90.5,279.0 90.5,141.0"/><line class="spoke" x1="210" y1="210" x2="210.0" y2="72.0"/><line class="spoke" x1="210" y1="210" x2="329.5" y2="141.0"/><line class="spoke" x1="210" y1="210" x2="329.5" y2="279.0"/><line class="spoke" x1="210" y1="210" x2="210.0" y2="348.0"/><line class="spoke" x1="210" y1="210" x2="90.5" y2="279.0"/><line class="spoke" x1="210" y1="210" x2="90.5" y2="141.0"/>
+          <polygon class="poly-you" points="210.0,83.0 296.0,160.3 284.1,252.8 210.0,320.4 119.2,262.4 104.8,149.3"/>
+          <polygon class="poly-other" points="210.0,91.3 308.0,153.4 291.3,256.9 210.0,306.6 109.6,268.0 102.4,147.9"/>
+          <text x="210.0" y="49.4" text-anchor="middle">Values</text><text x="353.4" y="132.2" text-anchor="start">Humour</text><text x="353.4" y="297.8" text-anchor="start">Lifestyle</text><text x="210.0" y="380.6" text-anchor="middle">Ambition</text><text x="66.6" y="297.8" text-anchor="end">Interests</text><text x="66.6" y="132.2" text-anchor="end">Relationship goal</text>
+        </svg>
+        <figcaption>
+          <span class="score"><span class="score-num">92%</span><span class="score-label">Fit</span></span>
+          <span class="legend"><span class="key key-you">You</span><span class="key key-other">Your match</span></span>
+          <span class="demo-note">Example</span>
+        </figcaption>
+      </figure>
+        <figure class="algo-visual m-networking">
+        <svg class="radar" viewBox="-40 0 500 420" role="img" aria-label="Complement 87%">
+          <polygon class="ring" points="210.0,175.5 239.9,192.8 239.9,227.2 210.0,244.5 180.1,227.2 180.1,192.8"/><polygon class="ring" points="210.0,141.0 269.8,175.5 269.8,244.5 210.0,279.0 150.2,244.5 150.2,175.5"/><polygon class="ring" points="210.0,106.5 299.6,158.2 299.6,261.8 210.0,313.5 120.4,261.8 120.4,158.2"/><polygon class="ring" points="210.0,72.0 329.5,141.0 329.5,279.0 210.0,348.0 90.5,279.0 90.5,141.0"/><line class="spoke" x1="210" y1="210" x2="210.0" y2="72.0"/><line class="spoke" x1="210" y1="210" x2="329.5" y2="141.0"/><line class="spoke" x1="210" y1="210" x2="329.5" y2="279.0"/><line class="spoke" x1="210" y1="210" x2="210.0" y2="348.0"/><line class="spoke" x1="210" y1="210" x2="90.5" y2="279.0"/><line class="spoke" x1="210" y1="210" x2="90.5" y2="141.0"/>
+          <polygon class="poly-you" points="210.0,85.8 248.2,187.9 253.0,234.8 210.0,328.7 126.3,258.3 159.8,181.0"/>
+          <polygon class="poly-other" points="210.0,152.0 317.6,147.9 312.8,269.3 210.0,320.4 131.1,255.5 109.6,152.0"/>
+          <text x="210.0" y="49.4" text-anchor="middle">Programme</text><text x="353.4" y="132.2" text-anchor="start">Industry</text><text x="353.4" y="297.8" text-anchor="start">Experience</text><text x="210.0" y="380.6" text-anchor="middle">Goals</text><text x="66.6" y="297.8" text-anchor="end">Interests</text><text x="66.6" y="132.2" text-anchor="end">Network</text>
+        </svg>
+        <figcaption>
+          <span class="score"><span class="score-num">87%</span><span class="score-label">Complement</span></span>
+          <span class="legend"><span class="key key-you">You</span><span class="key key-other">Your contact</span></span>
+          <span class="demo-note">Example</span>
+        </figcaption>
+      </figure>
+      </div>
     <div class="m-dating">
       <div class="events-head">
-        <h2 class="section-title" id="events-dating">Events in Dating mode</h2>
-        <button class="link-button" type="button" data-switch-mode="networking">See Networking</button>
+        <h2 class="section-title" id="events-dating">Two ways to your match</h2>
+        <button class="link-button" type="button" data-switch-mode="networking">To Networking</button>
       </div>
       <ul class="cards" aria-labelledby="events-dating">
         <li class="card">
           <h3>Match of the week</h3>
-          <p class="who">For two, once a week</p>
-          <p class="text">Every week Rosenberg shows you one person who fits your profile. If you both say yes, the chat opens.</p>
+          <p class="who">Once a week, calculated for you</p>
+          <p class="text">Every week the algorithm delivers the one person who fits you best right now. If you both say yes, the chat opens.</p>
           <div class="demo">
           <svg class="week-art" viewBox="0 0 420 170" aria-hidden="true">
             <defs><mask id="week-mask" maskUnits="userSpaceOnUse"><path class="thread-mask" d="M102 92 Q210 4 318 92" pathLength="1" fill="none" stroke="#fff" stroke-width="10"/></mask></defs>
@@ -102,8 +134,8 @@
         </li>
         <li class="card">
           <h3>Dinner for six</h3>
-          <p class="who">Six people, one evening</p>
-          <p class="text">Six of you meet for a drink or dinner. Your match is at the table, picked by the algorithm. You only find out who it is at the end of the evening. The app suggests topics you have in common: say you've both wanted to play tennis at HSG for ages and could sign up for a course together.</p>
+          <p class="who">Six people, one match, one reveal</p>
+          <p class="text">The algorithm seats six people at one table, your match among them. You only find out who it is at the end of the evening, privately on your phone. Until then the app serves up topics you genuinely share.</p>
           <div class="demo">
           <div class="dinner" data-dinner data-before="Six people, one table. You only see who your match is at the end of the evening." data-after="Your match was sitting across from you. You both want to play tennis, so the app suggests signing up for a course together." data-again="Again" data-button="End the evening">
             <svg class="table-art" viewBox="0 0 220 220" aria-hidden="true">
@@ -123,14 +155,14 @@
     </div>
     <div class="m-networking">
       <div class="events-head">
-        <h2 class="section-title" id="events-networking">Events in Networking mode</h2>
-        <button class="link-button" type="button" data-switch-mode="dating">See Dating</button>
+        <h2 class="section-title" id="events-networking">Two ways into your network</h2>
+        <button class="link-button" type="button" data-switch-mode="dating">To Dating</button>
       </div>
       <ul class="cards" aria-labelledby="events-networking">
         <li class="card">
           <h3>Insight</h3>
-          <p class="who">Across programmes and industries</p>
-          <p class="text">You study law and want to know what consulting is really like? Rosenberg connects you with someone who interned there over the summer.</p>
+          <p class="who">Where you want to go</p>
+          <p class="text">Studying law and curious about consulting? The algorithm finds the person who interned there last summer.</p>
           <div class="demo">
           <div class="picker" data-picker data-result="Rosenberg connects you with someone who interned in {x} over the summer.">
             <p class="picker-label">You study law. Where do you want a look inside?</p>
@@ -152,8 +184,8 @@
         </li>
         <li class="card">
           <h3>Shared hobby</h3>
-          <p class="who">Same interests, new people</p>
-          <p class="text">Looking for someone for a relaxed round of golf? Rosenberg finds people at HSG who share your hobby.</p>
+          <p class="who">Same passion, new people</p>
+          <p class="text">Golf, tennis, sailing: Rosenberg finds the people at HSG you genuinely share it with.</p>
           <div class="demo">
           <div class="picker" data-picker data-result="Rosenberg suggests people at HSG who also listed {x}.">
             <p class="picker-label">Which hobby are you looking for?</p>
@@ -178,12 +210,12 @@
 
   <section class="section">
     <div class="wrap">
-      <h2 class="section-title">What makes Rosenberg different</h2>
+      <h2 class="section-title">Built for discretion</h2>
       <ul class="principles">
-      <li><h3>HSG address only</h3><p>Only people with a University of St. Gallen email address can sign up.</p></li>
-      <li><h3>Exclusion list</h3><p>Leave out flatmates, friends or exes. They will never be suggested to you.</p></li>
-      <li><h3>No profile browsing</h3><p>Nobody can browse through profiles. You only see who Rosenberg suggests to you.</p></li>
-      <li><h3>Nobody sees a no</h3><p>A no stays private. Contact details are shared only when both say yes.</p></li>
+      <li><h3>HSG only</h3><p>Access exclusively with an address ending in @student.unisg.ch.</p></li>
+      <li><h3>Exclusion list</h3><p>Flatmate, ex, best friend: whoever you exclude will never be suggested to you.</p></li>
+      <li><h3>No shop window</h3><p>Nobody browses profiles. You only see who the algorithm picks for you.</p></li>
+      <li><h3>A no stays invisible</h3><p>Contact happens only when both say yes.</p></li>
       </ul>
     </div>
   </section>
@@ -193,20 +225,12 @@
       <h2 class="section-title">Questions</h2>
       <div class="faq">
       <details>
-        <summary>Who can join?</summary>
-        <p>All students of the University of St. Gallen with an email address ending in @student.unisg.ch.</p>
-      </details>
-      <details>
-        <summary>Can I switch between Dating and Networking?</summary>
-        <p>Yes, as a single at any time. The questionnaire covers both modes.</p>
+        <summary>Who sees my answers?</summary>
+        <p>Nobody. Only the algorithm uses your answers. The other person sees at most the topics you have in common.</p>
       </details>
       <details>
         <summary>Do I have to be single?</summary>
-        <p>For Dating, yes. If you say in the questionnaire that you're not single, you use Rosenberg in Networking mode.</p>
-      </details>
-      <details>
-        <summary>When does it start?</summary>
-        <p>The app launches on the App Store in spring 2027. Everyone on the waitlist gets an email at launch.</p>
+        <p>For Dating, yes. If you're not single, you use Rosenberg in Networking mode.</p>
       </details>
       <details>
         <summary>Is Rosenberg run by HSG?</summary>
@@ -214,7 +238,7 @@
       </details>
       <details>
         <summary>What happens to my email address?</summary>
-        <p>We only use it to email you when the app launches. You can have it deleted at any time; an email to <a href="mailto:hallo@rosenberg.social">hallo@rosenberg.social</a> is enough.</p>
+        <p>We use it to email you once your access is ready, nothing else. To have it deleted, an email to <a href="mailto:hallo@rosenberg.social">hallo@rosenberg.social</a> is enough.</p>
       </details>
       </div>
     </div>
@@ -223,7 +247,7 @@
   <section class="contact" id="kontakt">
     <div class="wrap">
       <h2>Contact</h2>
-      <p>Questions, partnerships or interested in a dinner: <a href="mailto:hallo@rosenberg.social">hallo@rosenberg.social</a></p>
+      <p>Press, partnerships or a restaurant for our dinners: <a href="mailto:hallo@rosenberg.social">hallo@rosenberg.social</a></p>
     </div>
   </section>
 </main>

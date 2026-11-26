@@ -191,7 +191,7 @@ html[data-mode="networking"] .mode-switch .thumb { transform: translateX(100%); 
   letter-spacing: -0.045em;
   font-weight: 700;
   margin: 0 0 26px;
-  min-height: 2.82em;
+  min-height: 1.9em;
   text-wrap: balance;
 }
 .hero h1 .glyph { color: var(--accent); }
@@ -432,4 +432,41 @@ html[data-mode="networking"] .mode-switch .thumb { transform: translateX(100%); 
   .field-row { flex-direction: column; }
   .card { padding: 24px 20px; }
   .waitlist { padding: 14px; }
+}
+
+/* So rechnet Rosenberg */
+.algo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.algo .section-intro { margin-bottom: 36px; font-size: 21px; color: var(--text); max-width: 26em; }
+.algo-points { list-style: none; margin: 0; padding: 0; }
+.algo-points li { padding: 20px 0 20px 26px; border-top: 1px solid var(--edge); position: relative; }
+.algo-points li::before { content: ""; position: absolute; left: 0; top: 29px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.9); }
+.algo-points h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.2; letter-spacing: -0.015em; }
+.algo-points p { margin: 0; color: var(--muted); }
+.algo-visual { margin: 0; position: relative; }
+.radar { width: 100%; height: auto; overflow: visible; }
+.radar .ring { fill: none; stroke: var(--edge); stroke-width: 1; }
+.radar .spoke { stroke: var(--edge); stroke-width: 1; }
+.radar text { font: 600 16px var(--font); fill: var(--muted); }
+.radar .poly-you { fill: rgba(255, 255, 255, 0.05); stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.radar .poly-other { fill: rgba(var(--accent-rgb), 0.2); stroke: var(--accent); stroke-width: 2.2; filter: drop-shadow(0 0 14px rgba(var(--accent-rgb), 0.55)); }
+.radar polygon[class^="poly"] { transform-box: view-box; transform-origin: 210px 210px; transform: scale(0.15); opacity: 0; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.6s ease; }
+.algo-visual.is-in .radar polygon[class^="poly"] { transform: scale(1); opacity: 1; }
+.algo-visual.is-in .radar .poly-other { transition-delay: 0.25s; }
+.algo-visual figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 10px; }
+.score { display: inline-flex; align-items: baseline; gap: 10px; }
+.score-num { font-size: clamp(40px, 5vw, 64px); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--accent); text-shadow: 0 0 30px rgba(var(--accent-rgb), 0.5); }
+.score-label { font-weight: 600; color: var(--text); }
+.legend { display: inline-flex; gap: 18px; font-size: 15px; color: var(--muted); }
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.key::before { content: ""; width: 18px; height: 0; border-top: 2px dashed var(--text); }
+.key-other::before { border-top: 3px solid var(--accent); }
+.algo-visual .demo-note { margin: 0; flex-basis: 100%; }
+.algo + .m-dating .events-head, .algo ~ .m-networking .events-head { margin-top: clamp(90px, 10vw, 140px); }
+
+@media (max-width: 960px) {
+  .algo { grid-template-columns: 1fr; }
+  .algo-visual { max-width: 520px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .radar polygon[class^="poly"] { transform: none; opacity: 1; }
 }

@@ -104,7 +104,7 @@
   }, { threshold: 0.35 }) : null;
 
   function observeCards() {
-    document.querySelectorAll(".steps, .card").forEach(function (el) {
+    document.querySelectorAll(".steps, .card, .algo-visual").forEach(function (el) {
       if (el.classList.contains("is-in")) return;
       if (io && el.offsetParent !== null) io.observe(el);
       else if (!io) el.classList.add("is-in");
