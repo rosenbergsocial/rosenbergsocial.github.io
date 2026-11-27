@@ -59,6 +59,8 @@
   <p><strong>Matches:</strong> wen wir dir vorgeschlagen haben, in welcher Runde, wie gut ihr zusammenpasst, die Gründe dafür und ob du Ja oder Nein gesagt hast.</p>
   <p><strong>Chat:</strong> die Nachrichten, die du mit deinen Matches austauschst.</p>
   <p><strong>Ausschlussliste:</strong> die Adressen, die du einträgst. Wir speichern sie nur als Hashwert, also in unkenntlich gemachter Form, und einen gekürzten Hinweis, damit du deine Liste wiedererkennst.</p>
+  <p><strong>Dinner:</strong> ob du dich für ein Dinner anmeldest, an welchem Tisch du sitzt und wer dort dein Match ist.</p>
+  <p><strong>Mails:</strong> ein Protokoll, welche Art Mail wir dir wann geschickt haben, ohne Inhalt.</p>
   <p><strong>Meldungen und Blockierungen:</strong> wen du meldest oder blockierst, den Grund und deine Angaben dazu.</p>
   <p><strong>Technische Daten:</strong> Bei jeder Anfrage an unsere Datenbank fallen deine IP-Adresse, der Zeitpunkt und Angaben zu Browser oder Gerät an. Supabase speichert sie in Protokollen.</p>
   <h2>Besonders schützenswerte Daten</h2>
@@ -68,7 +70,7 @@
     <li>um dich anzumelden und dein Konto zu führen;</li>
     <li>um dir passende Leute vorzuschlagen, im Dating, im Networking und für Dinners;</li>
     <li>damit du mit deinen Matches schreiben kannst;</li>
-    <li>um dir Mails zum Dienst zu schicken, etwa deinen Login-Code oder Hinweise zu deinen Vorschlägen;</li>
+    <li>um dir Mails zum Dienst zu schicken: den Login-Code, den Hinweis auf eine neue Runde, die Nachricht, dass ihr beide Ja gesagt habt, und Infos zu deinem Dinner;</li>
     <li>um den Dienst sicher zu halten, etwa indem wir nur HSG-Adressen zulassen und Meldungen nachgehen.</li>
   </ul>
   <p>Wir nutzen deine Daten nicht für Werbung und verkaufen sie nicht.</p>
@@ -78,12 +80,13 @@
   <h2>Wer deine Daten sieht</h2>
   <p><strong>Andere Mitglieder</strong> sehen deine Antworten nicht. Schlagen wir dich jemandem vor, sieht diese Person deinen Vornamen, die Passung in Prozent und warum ihr zusammenpasst: im Dating etwa gemeinsame Hobbys, Themen oder Humor, im Networking etwa eine Branche, in der du Erfahrung hast, oder wobei ihr euch helfen könnt. Deine übrigen Antworten sieht sie nicht. Glauben, politische Haltung, Beziehungsmodell und wen du kennenlernen willst, zeigen wir nie an.</p>
   <p>Ob du Nein gesagt hast, erfährt niemand. Sagt ihr beide Ja, könnt ihr euch schreiben; die Nachrichten sehen nur ihr beide. Wer auf deiner Ausschlussliste steht oder wen du blockierst, erfährt das nicht von uns; ein blockierter Chat endet aber für beide.</p>
+  <p><strong>Beim Dinner</strong> sehen die Leute an deinem Tisch vorher deinen Vornamen und Themen, die mehrere von euch teilen, ohne Zuordnung zu einer Person. Wer dein Match am Tisch ist, erfahrt ihr beide erst am Ende des Abends. Dem Restaurant geben wir nur die Zahl der Gäste weiter.</p>
   <p><strong>Wir:</strong> Zugriff auf die Datenbank haben nur die beiden Vorstandsmitglieder des Vereins. Sie schauen Daten nur an, wenn es für den Betrieb nötig ist, etwa um einen Fehler zu beheben. Chats lesen wir nur, wenn jemand eine Unterhaltung meldet, und dann nur diese.</p>
   <p><strong>Dienstleister:</strong> Für den Betrieb nutzen wir die Dienste unten. Sie bearbeiten Daten in unserem Auftrag und nur nach unseren Vorgaben.</p>
   <p><strong>Behörden:</strong> nur, wenn das Gesetz uns dazu verpflichtet.</p>
   <h2>Dienstleister und Ausland</h2>
   <p><strong>Supabase</strong> (Supabase Pte. Ltd., Singapur) betreibt unsere Datenbank und die Anmeldung. Deine Daten liegen in einem Rechenzentrum in Zürich. Technische Protokolle können in Rechenzentren in der EU liegen. Supabase und seine Unterauftragnehmer können für Betrieb und Support aus Singapur und den USA auf Daten zugreifen. Dafür gelten die Standarddatenschutzklauseln mit den Anpassungen für die Schweiz, die Teil der Auftragsbearbeitungsvereinbarung von Supabase sind (Art. 16 Abs. 2 Bst. d DSG).</p>
-  <p><strong>Brevo</strong> (Brevo SAS, Paris, Frankreich) verschickt die Mails mit deinem Login-Code. Brevo erhält dafür deine Mailadresse und den Inhalt der Mail. Frankreich hat nach dem Bundesrat einen angemessenen Datenschutz (Art. 16 Abs. 1 DSG).</p>
+  <p><strong>Brevo</strong> (Brevo SAS, Paris, Frankreich) verschickt unsere Mails. Brevo erhält dafür deine Mailadresse, deinen Vornamen und den Inhalt der Mail. Frankreich hat nach dem Bundesrat einen angemessenen Datenschutz (Art. 16 Abs. 1 DSG).</p>
   <p><strong>GitHub</strong> (GitHub, Inc., USA) liefert die Web-Version der App aus. GitHub erhält dabei deine IP-Adresse, den Zeitpunkt und Angaben zum Browser, aber keine Antworten. GitHub ist unter dem Swiss-U.S. Data Privacy Framework zertifiziert. Dafür hat der Bundesrat einen angemessenen Datenschutz festgestellt (Art. 16 Abs. 1 DSG).</p>
   <h2>Auf deinem Gerät</h2>
   <p>Damit du angemeldet bleibst, speichert die App einen Sitzungsschlüssel auf deinem Gerät: im Browser im lokalen Speicher, in der iOS-App im App-Speicher. Die App setzt keine Cookies und nutzt keine Analyse- oder Werbedienste.</p>
@@ -94,6 +97,7 @@
     <li>Gibst du an, dass du nicht Single bist, löschen wir alle Dating-Antworten sofort.</li>
     <li>Matches und Chats bleiben gespeichert, bis eines der beiden Konten gelöscht wird. So schlagen wir euch einander nicht zweimal vor. Blockierte Chats sind für euch beide nicht mehr sichtbar.</li>
     <li>Meldungen löschen wir spätestens zwölf Monate, nachdem wir sie abgeklärt haben.</li>
+    <li>Das Mail-Protokoll löschen wir nach 90 Tagen.</li>
     <li>Konten, die zwei Jahre nicht genutzt wurden, löschen wir.</li>
     <li>Protokolle und Sicherungskopien bei unseren Dienstleistern werden nach deren Fristen gelöscht.</li>
   </ul>
