@@ -205,7 +205,12 @@ html[data-mode="networking"] .mode-switch .thumb { transform: translateX(100%); 
 }
 .hero .lead.is-fading { opacity: 0; }
 
-/* Warteliste */
+/* Anmelden */
+.cta { max-width: 620px; }
+.cta .button { display: inline-block; text-decoration: none; }
+.cta-note { margin: 14px 4px 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+
+/* Warteliste (alt) */
 .waitlist {
   max-width: 620px;
   padding: 18px;
