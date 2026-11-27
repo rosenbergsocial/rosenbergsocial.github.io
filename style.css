@@ -94,6 +94,7 @@ a:hover { text-decoration-thickness: 2px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 23px; letter-spacing: -0.01em; margin-right: auto; }
 .brand:hover { text-decoration: none; }
 .brand svg { width: 34px; height: 22px; color: var(--text); }
+.brand-logo { width: 30px; height: 30px; flex: none; border-radius: 999px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }
 .brand .logo-stitch { stroke: var(--accent); transition: stroke 0.4s ease; }
 
 .site-nav { display: flex; gap: 26px; }
@@ -128,6 +129,7 @@ a:hover { text-decoration-thickness: 2px; }
   transition: background 0.6s ease;
 }
 #field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero-ridge { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(220px, 46vh, 560px); object-fit: cover; object-position: 68% 100%; z-index: -1; pointer-events: none; user-select: none; }
 .hero::after {
   content: "";
   position: absolute;
